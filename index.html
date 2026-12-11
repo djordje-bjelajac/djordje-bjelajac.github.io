@@ -1,1 +1,64 @@
-Hello World
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đorđe Bjelajac</title>
+    <meta name="description" content="Đorđe Bjelajac, a software engineer in Berlin. Domain modeling, ontologies and knowledge graphs, and AI-assisted development.">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <!--
+      The text of the site lives here. main.js reads it and prints it on the
+      screen in the room: each section becomes a button, each paragraph a
+      block of text, and each list item with a link a line you can click.
+      Without WebGL or JavaScript, this is the page.
+    -->
+    <main id="content">
+
+      <header>
+        <h1>Đorđe Bjelajac</h1>
+        <p class="tagline">Software engineer in Berlin</p>
+      </header>
+
+      <section data-button="About">
+        <h2>About</h2>
+        <p>
+          Hi, I'm a software engineer in Berlin. Most of my experience is
+          server-side, but I work across the whole stack, from the domain model
+          to the database to the UI. I work in TypeScript, Rust, Python and Go,
+          with AWS and Terraform.
+        </p>
+        <p>
+          I care about domain modeling. Getting the language and boundaries of
+          a domain right is usually the difference between a system that stays
+          workable and one that doesn't. Domain-driven design and hexagonal
+          architecture are how I approach that, and lately ontologies too:
+          making a domain's concepts and relationships explicit and turning
+          them into knowledge graphs that people and AI agents can work with.
+        </p>
+        <p>
+          A lot of my time now goes into AI-assisted development: writing down
+          the domain model, conventions and constraints precisely enough that
+          an agent produces code I can trust.
+        </p>
+      </section>
+
+      <section data-button="Writing">
+        <h2>Writing</h2>
+        <p>Nothing here yet. The first post is on its way.</p>
+      </section>
+
+      <section data-button="Links">
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/djordje-bjelajac">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/%C4%91or%C4%91e-bjelajac">LinkedIn</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <canvas id="room" aria-hidden="true"></canvas>
+  </body>
+</html>
