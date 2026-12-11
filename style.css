@@ -103,3 +103,107 @@ ul {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The garden's interface: the name of what's under the pointer, the row of
+   buttons and the panel a section opens in. */
+
+#room-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid #8fe3f0;
+  background: rgba(20, 26, 56, 0.85);
+  color: #8fe3f0;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+#room-tip[hidden],
+#panel[hidden] {
+  display: none;
+}
+
+#room-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+}
+
+#room-nav button,
+.panel-close {
+  font: inherit;
+  color: #8fe3f0;
+  background: rgba(20, 26, 56, 0.7);
+  border: 1px solid rgba(143, 227, 240, 0.5);
+  cursor: pointer;
+}
+
+#room-nav button {
+  padding: 0.45rem 0.9rem;
+}
+
+#room-nav button span {
+  margin-right: 0.5rem;
+  opacity: 0.55;
+}
+
+#room-nav button:hover,
+#room-nav button[aria-pressed='true'],
+.panel-close:hover {
+  background: #8fe3f0;
+  color: #141a38;
+}
+
+#room-nav button:focus-visible,
+.panel-close:focus-visible,
+.panel-body a:focus-visible {
+  outline: 2px solid #ffd866;
+  outline-offset: 2px;
+}
+
+#panel {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(14, 18, 40, 0.45);
+}
+
+.panel-box {
+  position: relative;
+  width: min(36rem, 100%);
+  max-height: calc(100% - 5rem);
+  overflow: auto;
+  padding: 1.75rem 1.75rem 1rem;
+  border: 1px solid #8fe3f0;
+  background: rgba(20, 26, 56, 0.94);
+  box-shadow: 0 0 40px rgba(143, 227, 240, 0.2);
+}
+
+.panel-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  line-height: 1;
+}
+
+.panel-body section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.panel-body h2 {
+  color: #8fe3f0;
+}
+
+.panel-body li {
+  margin-bottom: 0.4rem;
+}

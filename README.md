@@ -1,20 +1,20 @@
 # djordje-bjelajac.github.io
 
-My personal website: one blocky room, drawn with three.js, with a screen on the
-wall and a row of buttons under it. A button prints its page on the screen.
+My personal website: a small voxel garden in a glass case, drawn with three.js.
+My name is written on the glass, and the things in the garden open the pages:
+the desk opens About, the bookshelf Writing and the signpost Links.
 
 It's static, with no build step. three.js is vendored, so the site loads nothing
 from other servers.
 
 ## Files
 
-- `index.html`: the text of the site. Each `<section>` is a page, and its
-  `data-button` is the label on its button. A paragraph is a block of text, and
-  a list item with a link is a line you can click.
-- `main.js`: the room. It reads the sections from the page, builds the scene and
-  handles the pointer and the keyboard.
+- `index.html`: the text of the site. The `<h1>` and the tagline go on the
+  glass. Each `<section>` is a page, and its `data-button` is its label.
+- `main.js`: the garden. It reads the page, builds the scene from boxes and
+  handles the pointer, the keyboard and the panel a page opens in.
 - `style.css`: the plain page, which shows when WebGL or JavaScript is missing,
-  and the rules that hand the window to the room.
+  then the buttons and the panel that go over the garden.
 - `404.html`: the page GitHub Pages shows for an unknown address.
 - `vendor/`: three.js, with its license and version.
 - `.nojekyll`: tells GitHub Pages to serve the files as they are.
@@ -22,16 +22,17 @@ from other servers.
 ## Changing the text
 
 Edit `index.html`. To add a page, add a `<section data-button="Label">` with an
-`<h2>` and its paragraphs or links. The room picks it up and adds a button.
+`<h2>` and its content. The garden adds a button for it. To give it a prop as
+well, write a builder in `main.js` and add it to `PROPS` under the label's slug
+(`Label` becomes `label`).
 
 ## Controls
 
-- Click or tap a button to print its page. Its address is the label, such as
-  `#links`.
-- Click the screen to finish the typing. Click a link on the screen to open it.
-- Scroll with the arrow buttons, the mouse wheel, a drag on the screen, or the
-  arrow and page keys.
-- The number keys pick a page.
+- Point at a prop to see its label, and click or tap it to open its page. The
+  buttons at the bottom and the number keys open the pages too. A page's address
+  is its slug, such as `#links`.
+- Escape, the close button or a click outside the panel closes it.
+- Drag, or press the left and right arrow keys, to turn the garden.
 
 ## Preview
 
