@@ -21,8 +21,8 @@ body {
 
 body {
   color: var(--text);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono",
-    monospace;
+  font-family:
+    ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   line-height: 1.6;
 }
 

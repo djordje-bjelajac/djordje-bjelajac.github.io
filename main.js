@@ -535,8 +535,20 @@ function buildRoom(layout, pages, name, textures, maxAnisotropy) {
       color: COLORS[index % COLORS.length],
       draw: drawLabel(page.label.toUpperCase()),
     })),
-    { kind: 'scroll', direction: -1, weight: 1, color: GRAY, draw: drawArrow(-1) },
-    { kind: 'scroll', direction: 1, weight: 1, color: GRAY, draw: drawArrow(1) },
+    {
+      kind: 'scroll',
+      direction: -1,
+      weight: 1,
+      color: GRAY,
+      draw: drawArrow(-1),
+    },
+    {
+      kind: 'scroll',
+      direction: 1,
+      weight: 1,
+      color: GRAY,
+      draw: drawArrow(1),
+    },
   ];
   const rowW = screenW + rim * 2;
   const weights = specs.reduce((sum, spec) => sum + spec.weight, 0);
@@ -613,7 +625,10 @@ function start() {
   // A page's address is its button label: #about, #writing, #links.
   const slug = (page) => page.label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const fromHash = () =>
-    Math.max(0, pages.findIndex((page) => `#${slug(page)}` === location.hash));
+    Math.max(
+      0,
+      pages.findIndex((page) => `#${slug(page)}` === location.hash),
+    );
 
   let room = null;
   let mode = null;
@@ -700,7 +715,12 @@ function start() {
   canvas.addEventListener('pointermove', (event) => {
     const hit = pick(event);
     if (event.pointerType === 'mouse') pointer.copy(ndc);
-    if (down && down.object === room.screen && hit && hit.object === room.screen) {
+    if (
+      down &&
+      down.object === room.screen &&
+      hit &&
+      hit.object === room.screen
+    ) {
       // Dragging on the screen scrolls it.
       const lines =
         ((hit.uv.y - down.uv.y) * room.terminal.canvas.height) /
@@ -815,11 +835,7 @@ function start() {
     // The camera leans a little toward the pointer.
     const ease = reduceMotion ? 0 : Math.min(1, dt * 4);
     sway.lerp(pointer, ease);
-    camera.position.set(
-      home.x + sway.x * 0.5,
-      home.y + sway.y * 0.3,
-      home.z,
-    );
+    camera.position.set(home.x + sway.x * 0.5, home.y + sway.y * 0.3, home.z);
     camera.lookAt(look.x + sway.x * 0.9, look.y + sway.y * 0.5, look.z);
 
     renderer.render(scene, camera);

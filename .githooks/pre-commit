@@ -1,0 +1,22 @@
+#!/bin/sh
+# Formats the staged files with Prettier, stages the result and checks that
+# no line is longer than 80 columns.
+
+set -e
+
+files=$(git diff --cached --name-only --diff-filter=ACMR -- \
+  '*.html' '*.js' '*.css' '*.md' '*.json' ':!vendor/' ':!package-lock.json')
+[ -z "$files" ] && exit 0
+
+# Restaging a file that also has unstaged changes would commit those too.
+partial=$(git diff --name-only -- $files)
+if [ -n "$partial" ]; then
+  echo "pre-commit: these files have unstaged changes too:" >&2
+  echo "$partial" | sed 's/^/  /' >&2
+  echo "Stage or stash them, then commit again." >&2
+  exit 1
+fi
+
+npx --no-install prettier --write --log-level warn -- $files
+git add -- $files
+scripts/check-line-length.sh $files

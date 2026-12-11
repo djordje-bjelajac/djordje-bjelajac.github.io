@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "format": "prettier --write . && scripts/check-line-length.sh",
+    "check": "prettier --check . && scripts/check-line-length.sh"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}

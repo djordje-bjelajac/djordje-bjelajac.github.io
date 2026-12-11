@@ -3,8 +3,8 @@
 My personal website: one blocky room, drawn with three.js, with a screen on the
 wall and a row of buttons under it. A button prints its page on the screen.
 
-It's static, with no build step. three.js is vendored, so the site loads
-nothing from other servers.
+It's static, with no build step. three.js is vendored, so the site loads nothing
+from other servers.
 
 ## Files
 
@@ -44,8 +44,24 @@ because browsers only load modules over HTTP.
 
 ## Publish
 
-GitHub Pages serves the `main` branch at <https://djordje-bjelajac.github.io>.
-A push to `main` publishes the site.
+GitHub Pages serves the `main` branch at <https://djordje-bjelajac.github.io>. A
+push to `main` publishes the site.
+
+## Formatting
+
+Prettier formats the HTML, JavaScript, CSS, Markdown and JSON, and no line may
+be longer than 80 columns. After cloning, run `npm install` to install Prettier,
+then `npm run prepare` to point git at the hooks in `.githooks/` (`npm install`
+does this itself unless npm's `ignore-scripts` is on).
+
+- `pre-commit` formats the staged files, stages the result and checks the line
+  length. It stops if a staged file also has unstaged changes, since restaging
+  it would commit those too.
+- `pre-push` checks every file and stops the push if one isn't formatted.
+
+`npm run format` formats everything, and `npm run check` only checks. Prettier
+leaves long strings and URLs alone, so `scripts/check-line-length.sh` catches
+those; break them by hand.
 
 ## Updating three.js
 

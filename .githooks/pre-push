@@ -1,0 +1,11 @@
+#!/bin/sh
+# Checks that every file is formatted and within 80 columns. It can't
+# change what's pushed: run `npm run format`, commit, and push again.
+
+set -e
+
+if ! npx --no-install prettier --check --log-level warn .; then
+  echo "pre-push: run 'npm run format' and commit the result." >&2
+  exit 1
+fi
+scripts/check-line-length.sh
