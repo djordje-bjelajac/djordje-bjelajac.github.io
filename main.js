@@ -16,7 +16,22 @@ const HALF = SIZE / 2;
 const DEPTH = 6; // layers of earth under the grass
 const WALL = 26; // height of the glass
 const GLASS = '#8fe3f0';
-const SKY = '#252e58';
+// The backdrop: black, with a faint glow behind the garden.
+const BACKDROP = { glow: '#1c2030', edge: '#000000' };
+
+function buildBackdrop() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const gradient = ctx.createRadialGradient(256, 270, 0, 256, 270, 360);
+  gradient.addColorStop(0, BACKDROP.glow);
+  gradient.addColorStop(1, BACKDROP.edge);
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 512, 512);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
 
 // ---------------------------------------------------------------- content
 
@@ -605,8 +620,8 @@ function start() {
   renderer.toneMappingExposure = 1.05;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(SKY);
-  scene.fog = new THREE.Fog(SKY, 120, 210);
+  scene.background = buildBackdrop();
+  scene.fog = new THREE.Fog(BACKDROP.edge, 120, 210);
 
   // ---- lights
 
