@@ -52,6 +52,24 @@ function readTools(pages, header) {
         "List the pages of this personal site: the owner's name and " +
         'tagline, and the slug of each page. Pass a slug to read_page.',
       inputSchema: { type: 'object', properties: {} },
+      outputSchema: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          tagline: { type: 'string' },
+          pages: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                slug: { type: 'string' },
+                title: { type: 'string' },
+                url: { type: 'string' },
+              },
+            },
+          },
+        },
+      },
       annotations: { readOnlyHint: true },
       execute: async () => ({
         name: header.name,
@@ -77,6 +95,10 @@ function readTools(pages, header) {
           },
         },
         required: ['slug'],
+      },
+      outputSchema: {
+        type: 'string',
+        description: 'The page as Markdown.',
       },
       annotations: { readOnlyHint: true },
       execute: async ({ slug }) => {
@@ -110,6 +132,15 @@ function turnTool(garden) {
       },
       required: ['degrees'],
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        degrees: {
+          type: 'number',
+          description: 'The new angle, from -180 to 180.',
+        },
+      },
+    },
     execute: async ({ degrees: amount, absolute = false }) => {
       if (!Number.isFinite(amount)) throw new Error('degrees must be a number');
       const radians = (amount * Math.PI) / 180;
@@ -127,15 +158,34 @@ function turnTool(garden) {
   };
 }
 
+// The draft of 14 December 2026 registers tools on window.toolManager and
+// puts what the agent reads under naturalLanguageProperties.
+function forToolManager({ name, execute, ...naturalLanguageProperties }) {
+  return { name, naturalLanguageProperties, execute };
+}
+
+// Chrome's earlier API, document.modelContext (navigator.modelContext
+// before Chrome 150), takes the same fields flat.
+function registrar() {
+  if (window.toolManager && window.toolManager.registerTool) {
+    return (tool) => window.toolManager.registerTool(forToolManager(tool));
+  }
+  const context = document.modelContext || navigator.modelContext;
+  if (context && context.registerTool) {
+    return (tool) => context.registerTool(tool);
+  }
+  return null;
+}
+
 // Registers the tools. Without a garden (no WebGL), only the read tools.
 export function registerTools(pages, header, garden) {
-  const context = document.modelContext || navigator.modelContext;
-  if (!context || !context.registerTool) return;
+  const register = registrar();
+  if (!register) return;
   const tools = readTools(pages, header);
   if (garden) tools.push(turnTool(garden));
   for (const tool of tools) {
     Promise.resolve()
-      .then(() => context.registerTool(tool))
+      .then(() => register(tool))
       .catch((error) => {
         console.warn(`WebMCP: could not register ${tool.name}`, error);
       });

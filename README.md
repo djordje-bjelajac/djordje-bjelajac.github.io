@@ -38,7 +38,9 @@ well, write a builder in `main.js` and add it to `PROPS` under the label's slug
 ## WebMCP
 
 In a browser with [WebMCP](https://github.com/webmachinelearning/webmcp), the
-page registers tools with `document.modelContext` for an AI agent to call:
+page registers tools for an AI agent to call. It uses `window.toolManager`, from
+the draft of 14 December 2026, and falls back to the earlier
+`document.modelContext`:
 
 - `list_pages`: the name, the tagline and each page's slug, title and address.
 - `read_page`: one page as Markdown, by its slug.
