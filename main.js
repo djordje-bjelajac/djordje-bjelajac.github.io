@@ -4,6 +4,7 @@
 // or from the row of buttons at the bottom.
 
 import * as THREE from './vendor/three.module.min.js';
+import { registerTools } from './webmcp.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
@@ -601,16 +602,18 @@ function buildInterface(pages) {
 // --------------------------------------------------------------- the room
 
 function start() {
+  const pages = readPages();
+  const header = readHeader();
   const canvas = document.getElementById('room');
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   } catch (error) {
+    registerTools(pages, header); // agents can still read the pages
     return; // No WebGL: the plain page stays.
   }
   document.documentElement.classList.add('has-room');
 
-  const pages = readPages();
   const ui = buildInterface(pages);
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -656,7 +659,7 @@ function start() {
     buildTree(),
     buildTower(),
     buildLamp(),
-    buildGlass(readHeader()),
+    buildGlass(header),
   );
 
   const props = [];
@@ -686,6 +689,11 @@ function start() {
   const TURN = 0.55; // how far a drag may turn the garden either way
   let turn = 0;
   let turnGoal = 0;
+  let turnBase = 0; // where drags centre: 0, or wherever an agent turned it
+
+  function clampTurn(goal) {
+    return Math.max(turnBase - TURN, Math.min(turnBase + TURN, goal));
+  }
 
   function place(azimuth) {
     const r = 120;
@@ -804,9 +812,9 @@ function start() {
       opener = ui.buttons[digit - 1];
       go(digit - 1);
     } else if (event.key === 'ArrowLeft') {
-      turnGoal = Math.max(-TURN, turnGoal - 0.15);
+      turnGoal = clampTurn(turnGoal - 0.15);
     } else if (event.key === 'ArrowRight') {
-      turnGoal = Math.min(TURN, turnGoal + 0.15);
+      turnGoal = clampTurn(turnGoal + 0.15);
     }
   });
 
@@ -849,7 +857,7 @@ function start() {
       if (Math.abs(dx) > 5) drag.moved = true;
       if (drag.moved) {
         const goal = drag.start - (dx / innerWidth) * 2.4;
-        turnGoal = Math.max(-TURN, Math.min(TURN, goal));
+        turnGoal = clampTurn(goal);
         hover(null);
         return;
       }
@@ -880,6 +888,14 @@ function start() {
   addEventListener('resize', resize);
   resize();
   follow();
+
+  registerTools(pages, header, {
+    angle: () => turnGoal,
+    turnTo(goal) {
+      turnBase = goal;
+      turnGoal = goal;
+    },
+  });
 
   const glow = new THREE.Color('#fff1d0');
   let last = performance.now();

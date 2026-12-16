@@ -13,6 +13,7 @@ from other servers.
   glass. Each `<section>` is a page, and its `data-button` is its label.
 - `main.js`: the garden. It reads the page, builds the scene from boxes and
   handles the pointer, the keyboard and the panel a page opens in.
+- `webmcp.js`: the tools the page gives AI agents (see WebMCP below).
 - `style.css`: the plain page, which shows when WebGL or JavaScript is missing,
   then the buttons and the panel that go over the garden.
 - `404.html`: the page GitHub Pages shows for an unknown address.
@@ -33,6 +34,19 @@ well, write a builder in `main.js` and add it to `PROPS` under the label's slug
   is its slug, such as `#links`.
 - Escape, the close button or a click outside the panel closes it.
 - Drag, or press the left and right arrow keys, to turn the garden.
+
+## WebMCP
+
+In a browser with [WebMCP](https://github.com/webmachinelearning/webmcp), the
+page registers tools with `document.modelContext` for an AI agent to call:
+
+- `list_pages`: the name, the tagline and each page's slug, title and address.
+- `read_page`: one page as Markdown, by its slug.
+- `rotate_garden`: turns the garden around its vertical axis, by some degrees or
+  to an angle with `absolute: true`. Positive is clockwise, seen from above.
+
+Without WebGL, the read tools are still registered. Browsers without WebMCP skip
+all of it.
 
 ## Preview
 
